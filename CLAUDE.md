@@ -162,7 +162,7 @@ v0.1–v0.5 were all built on 2026-10-21, the first promo night of 2026-27 (Wed,
   v2 had called Flagg a value pick 3 nights; v3 drops him. Value spread among 2%+ players widened from
   0.90–4.43× to 0.41–5.34×, so Most picked can now show red overpicks. 2025-26 record unchanged by v3.
 - Rudy's choices: share model on win chance + averages (+ rookie since v3); a "Best value" card plus Pick % /
-  Value columns (`.hide-sm` on phones); the value ratio is the main number, ≈$ secondary; the list needs a 2%+
+  Value columns (`.hide-sm` on phones until 2026-12-01; the Field shows them on phones now, Rudy); the value ratio is the main number, ≈$ secondary; the list needs a 2%+
   chance (`MODEL.valueMinWin`); the record is on the Model page; the parser is run by hand.
 - Entrants (for the ≈$ figures): pool ÷ (payout × est. share of the winners), only when that share is ≥ 5%
   (`impliedEntrants`). The 2025-26 median is ~119k over 12 nights (with share v3). `predict.mjs` uses this
