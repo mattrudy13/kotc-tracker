@@ -633,7 +633,7 @@ const median = (xs) => {
 // ---- Promo days and crowns ----
 
 // The promo for date `d`, or null. Listed entries win; otherwise a season `default` (e.g. every
-// Wednesday with games) applies, marked `assumed` until someone checks it.
+// Tuesday with games) applies, marked `assumed` until someone checks it.
 function promoInfo(promos, d, gameDays) {
   if (!promos) return null;
   const listed = promos.promos?.find((p) => p.date === d);

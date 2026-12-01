@@ -70,9 +70,10 @@ v0.1–v0.5 were all built on 2026-10-21, the first promo night of 2026-27 (Wed,
   prediction's `estPayout` (`wouldEst`).
 - `promos-<season>.json`: `promos[]` = `{date, format: king|three, pool, winners: [{pid, name, payout}],
   source, note}`. `winners` = who DK paid. `payout` = bonus bet per winning token in dollars (null =
-  unpublished). 2026 has a `default` (every Wednesday from 10-21, king, **$2M**: DK's usual purse; 10/21's $5M was a one-off,
+  unpublished). 2026 has a `default`: **every Tuesday from 12-01, king, $1M** (Rudy, 2026-12-01; DK had moved every promo since 10/27 to Tuesday at $1M).
+  Before that it was every Wednesday from 10-21, king, $2M (10/21's $5M was a one-off,
   Rudy 2026-11-01; Rudy will say when a night differs) plus `skip`. `promoInfo()`
-  merges them. **After each Wednesday, add that night's entry** (winners + payout from @DK_Assist on X,
+  merges them. **After each promo night, add that night's entry** (winners + payout from @DK_Assist on X,
   DK Network's "Tracking the leader(s)" post or @DKSports). DK's posts give exact payouts and
   bettor counts; 2025-26's were corrected from them (see notes per night).
 - `pickshare-<season>.json`: `nights[]` = `{date, pool, source, partial?, list?: topPra|mostBet, payouts:
@@ -194,7 +195,7 @@ v0.1–v0.5 were all built on 2026-10-21, the first promo night of 2026-27 (Wed,
   to live, then a result card per promo night (newest first, last 4 + "Show all nights"). 2025-26 (model v3): #1
   $1,321 (4/20, same as noChalk), #2 $879 (2/20), #3 $811 (1/20), all 3 $3,011 (7/60 tokens); v2 had #2 $817
   (1/20), #3 $873 (2/20). Live through 11/10: $824 (1 of 9 tokens, all on v2).
-- **After each Wednesday** (the post is up Thursday morning; its date is the night + 1):
+- **After each promo night** (the post is up the next morning; its date is the night + 1):
   1. Rudy sends @DK_Assist's "COULD'VE been" post on X (a screenshot is fine; transcribe it, with the quoted
      @DKSports bettor count) into `data/posts/<night>.txt`. **DK stopped posting these on r/DKAssist** (Rudy,
      2026-11-13); 11/10/26 was the first X list. X lists are shorter (6 players + the winner on 11/10 vs ~20 on
