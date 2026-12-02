@@ -155,6 +155,10 @@
       return d === today ? "Tonight" : dateText(d, { weekday: "long", month: "short", day: "numeric" });
     }
 
+    // NBA Cup knockout games are scheduled before their teams are known: ESPN lists them as TBD @ TBD
+    // with a midnight placeholder tip, so the prediction has no players yet.
+    const isTbd = (g) => g.home === "TBD" || g.away === "TBD";
+
     function renderHero() {
       const p = pred.days[target];
       const promo = promoFor(target);
@@ -166,13 +170,13 @@
       $("hero-title").textContent = tonight ? "Tonight's games" : `${dateText(target)} games`;
       const kv = [];
       if (promo) kv.push(`<div><b>${fmt.money(promo.pool)}</b><span>${promo.assumed ? "Purse (assumed)" : "Purse"}</span></div>`);
-      kv.push(`<div><b>${p.games}</b><span>${p.games === 1 ? "Game" : "Games"}</span></div>`, `<div><b>${timeText(p.firstTip).replace(/ ET$/, "")}</b><span>First tip ET</span></div>`);
+      kv.push(`<div><b>${p.games}</b><span>${p.games === 1 ? "Game" : "Games"}</span></div>`, `<div><b>${p.slate.some(isTbd) ? "TBD" : timeText(p.firstTip).replace(/ ET$/, "")}</b><span>First tip ET</span></div>`);
       $("hero-kv").innerHTML = kv.join("");
       $("hero-kv").hidden = false;
       $("slate").innerHTML = p.slate
         .slice()
         .sort((a, b) => (a.tip < b.tip ? -1 : 1))
-        .map((g) => `<div class="g" data-gid="${esc(g.gid)}"><b>${esc(g.away)} @ ${esc(g.home)}</b><span class="t">${timeText(g.tip)}${g.total ? ` · total ${g.total}` : ""}</span></div>`)
+        .map((g) => `<div class="g" data-gid="${esc(g.gid)}"><b>${esc(g.away)} @ ${esc(g.home)}</b><span class="t">${isTbd(g) ? "Time TBD" : timeText(g.tip)}${g.total ? ` · total ${g.total}` : ""}</span></div>`)
         .join("");
       const fav = p.players[0];
       let side;
@@ -181,6 +185,8 @@
         side = `<div class="box-k">${kings.length > 1 ? "Kings" : "King"} of the Court</div>${kings
           .map((pid) => `<div class="who">${headshot(pid, 52)}<div><span class="pn">${crown}${playerName(names, pid)}</span><small>${done.top[0].pra} PRA · model gave ${fmt.pct(p.players.find((x) => x.pid === pid)?.win ?? 0)}</small></div></div>`)
           .join("")}<a href="day.html?d=${target}">Full night →</a>`;
+      } else if (!fav) {
+        side = `<div class="box-k">Model favorite</div><p class="muted">Not set until the teams are known.</p>`;
       } else {
         side = `<div class="box-k">Model favorite</div><div class="who">${headshot(fav.pid, 52)}<div><span class="pn">${playerName(names, fav.pid)}</span><small>${esc(fav.tm)} ${vsText(fav.home, fav.opp)} · ${fmt.d1(fav.mean)} proj PRA</small></div></div><div><span class="big">${fmt.pct(fav.win)}</span> <span class="muted">chance to finish first</span></div>`;
       }
@@ -195,6 +201,11 @@
       const p = pred.days[target];
       const locked = new Date() >= new Date(p.firstTip);
       $("model-updated").textContent = `${dateText(target)} · ${locked ? "Locked" : "Updated"} ${stampText(p.takenAt)}`;
+      if (!p.players.length) {
+        $("model").innerHTML = `<p class="muted" style="padding: 0 1rem">The teams for this night aren't set yet. The model runs once they are.</p>`;
+        $("more-wrap").hidden = true;
+        return;
+      }
       const max = Math.max(...p.players.map((x) => x.win), 0.01);
       // # stays the model's rank by win chance whatever the table is sorted by.
       const rows = p.players.slice(0, 25).map((r, i) => ({ ...r, rank: i + 1 }));
