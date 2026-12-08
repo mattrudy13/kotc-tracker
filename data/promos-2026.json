@@ -3,7 +3,7 @@
   "day": "Tuesday",
   "notes": "Every Tuesday with games from 2026-12-01 is assumed to be a promo day ($1M, one King; Rudy, 2026-12-01: DK moved it from Wednesday, and Tuesdays have been $1M since 10/27) unless listed in `skip`. Earlier nights are all listed below or skipped (the old default was every Wednesday from 10-21, $2M). Add an entry to `promos` after each promo night: `winners` are the players DK paid (ESPN ids), `payout` is the bonus bet each winning token received, in dollars (null = not published). An entry also overrides the default format or pool (e.g. a Three Kings night).",
   "default": { "weekday": 2, "from": "2026-12-01", "format": "king", "pool": 1000000 },
-  "skip": ["2026-10-28", "2026-11-04", "2026-11-11", "2026-11-18", "2026-11-25"],
+  "skip": ["2026-10-28", "2026-11-04", "2026-11-11", "2026-11-18", "2026-11-25", "2026-12-08"],
   "promos": [
     {
       "date": "2026-10-21",
